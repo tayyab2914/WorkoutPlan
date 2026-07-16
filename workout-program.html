@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arms &amp; Shoulders Protocol — 5-Day Program</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏋️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --concrete:#E8E7E2;
+    --paper:#F8F6F1;
+    --ink:#16130D;
+    --ink-soft:#211D15;
+    --steel:#6B6459;
+    --line:#D3CFC5;
+    --forge:#FF521B;
+    --forge-deep:#D6380A;
+    --ember:#FBE7DD;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--concrete);
+    color:var(--ink);
+    font-family:'Archivo',system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+  .mono{font-family:'Space Mono',monospace}
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--forge-deep);
+    font-weight:700;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--ink);
+    color:var(--concrete);
+    padding:52px 0 60px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;left:0;right:0;bottom:0;height:6px;
+    background:repeating-linear-gradient(90deg,var(--forge) 0 34px,transparent 34px 44px);
+    opacity:.85;
+  }
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:34px;align-items:center}
+  .hero .eyebrow{color:var(--forge)}
+  .hero h1{
+    font-family:'Anton',sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    line-height:.92;
+    letter-spacing:.005em;
+    font-size:clamp(3rem,14vw,6.4rem);
+    margin:.28em 0 .32em;
+  }
+  .hero h1 .hl{color:var(--forge);display:block}
+  .hero p.lead{
+    color:#C9C4BA;
+    max-width:34ch;
+    font-size:1.02rem;
+  }
+
+  .statstrip{
+    display:flex;flex-wrap:wrap;gap:0;
+    margin-top:26px;
+    border:1px solid #35301f;
+    border-radius:12px;
+    overflow:hidden;
+    width:fit-content;
+    max-width:100%;
+  }
+  .statstrip .stat{
+    padding:11px 16px;
+    border-right:1px solid #35301f;
+    font-family:'Space Mono',monospace;
+    font-size:.74rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:#E8E7E2;
+  }
+  .statstrip .stat:last-child{border-right:none}
+  .statstrip .stat b{color:var(--forge);font-weight:700}
+
+  /* hero animation frame */
+  .hero-demo{
+    position:relative;
+    justify-self:center;
+    width:100%;
+    max-width:380px;
+  }
+  .demo-card{
+    position:relative;
+    background:var(--paper);
+    border-radius:16px;
+    aspect-ratio:4/3;
+    overflow:hidden;
+    box-shadow:0 24px 50px -18px rgba(0,0,0,.55);
+  }
+  .demo-card .tag{
+    position:absolute;top:12px;left:12px;z-index:3;
+    background:var(--forge);color:#fff;
+    font-family:'Space Mono',monospace;font-weight:700;
+    font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;
+    padding:5px 9px;border-radius:6px;
+  }
+  .demo-card .cap{
+    position:absolute;left:0;right:0;bottom:0;z-index:3;
+    padding:26px 14px 12px;
+    background:linear-gradient(to top,rgba(22,19,13,.82),transparent);
+    color:#fff;font-weight:700;font-size:.95rem;letter-spacing:.01em;
+  }
+
+  /* the two-frame animation engine (reused everywhere) */
+  .anim{position:absolute;inset:0}
+  .anim img{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:contain;background:var(--paper);
+  }
+  .anim img.f1{opacity:0;animation:repFlip 1.7s ease-in-out infinite}
+  @keyframes repFlip{
+    0%,38%{opacity:0}
+    50%,88%{opacity:1}
+    100%{opacity:0}
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:64px 0}
+  .sec-head{margin-bottom:34px;max-width:60ch}
+  .sec-head h2{
+    font-family:'Anton',sans-serif;font-weight:400;
+    text-transform:uppercase;line-height:.98;
+    font-size:clamp(1.9rem,6vw,3rem);
+    margin:.24em 0 .3em;letter-spacing:.01em;
+  }
+  .sec-head p{color:var(--steel);max-width:52ch}
+
+  /* ---------- RULES ---------- */
+  .rules{background:var(--concrete)}
+  .rule-grid{
+    display:grid;grid-template-columns:1fr;gap:14px;
+  }
+  .rule{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px 22px 24px;
+    display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;
+    transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .5s ease;
+  }
+  .rule .num{
+    font-family:'Anton',sans-serif;font-size:2.1rem;line-height:1;
+    color:var(--forge);
+  }
+  .rule h3{font-size:1.02rem;font-weight:800;margin-bottom:5px;letter-spacing:.01em}
+  .rule p{color:var(--steel);font-size:.95rem}
+
+  /* ---------- DAY TABS ---------- */
+  .plan{background:var(--paper);border-top:1px solid var(--line)}
+  .tabs-shell{
+    position:sticky;top:0;z-index:40;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    padding:12px 0;
+  }
+  .tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;cursor:pointer;
+    border:1px solid var(--line);
+    background:var(--concrete);
+    border-radius:10px;
+    padding:9px 14px;
+    display:flex;flex-direction:column;gap:1px;
+    min-width:96px;
+    transition:background .2s,border-color .2s,color .2s;
+  }
+  .tab .d-lab{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--steel)}
+  .tab .d-ttl{font-weight:700;font-size:.82rem;line-height:1.15}
+  .tab.active{background:var(--ink);border-color:var(--ink);color:#fff}
+  .tab.active .d-lab{color:var(--forge)}
+  .tab.pri::after{content:"";display:block;width:22px;height:3px;background:var(--forge);border-radius:2px;margin-top:6px}
+
+  /* ---------- DAY PANEL ---------- */
+  .day{padding:38px 0 8px;display:none}
+  .day.active{display:block}
+  .day-hd{
+    display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;
+    margin-bottom:8px;
+  }
+  .day-hd .bignum{
+    font-family:'Anton',sans-serif;font-size:clamp(3.2rem,13vw,5rem);
+    line-height:.8;color:var(--ink);
+    -webkit-text-stroke:0;
+  }
+  .day-hd h3{
+    font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;
+    font-size:clamp(1.5rem,6vw,2.4rem);line-height:.95;letter-spacing:.01em;
+  }
+  .pri-pill{
+    display:inline-block;margin-top:8px;
+    background:var(--forge);color:#fff;
+    font-family:'Space Mono',monospace;font-weight:700;
+    font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+    padding:4px 9px;border-radius:6px;
+  }
+  .day-meta{
+    display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;
+    padding:14px 0 4px;border-top:1px solid var(--line);margin-top:16px;
+  }
+  .day-meta .m{font-family:'Space Mono',monospace;font-size:.76rem;color:var(--steel);letter-spacing:.03em}
+  .day-meta .m b{color:var(--ink)}
+  .day-note{
+    background:var(--ember);
+    border-left:3px solid var(--forge);
+    border-radius:0 10px 10px 0;
+    padding:12px 16px;margin:16px 0 26px;
+    font-size:.92rem;color:var(--ink-soft);
+  }
+
+  /* ---------- EXERCISE CARDS ---------- */
+  .ex-grid{display:grid;grid-template-columns:1fr;gap:16px}
+  .ex{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .ex.pri{border-color:#f0bda8}
+  .ex-media{position:relative;aspect-ratio:4/3;background:var(--paper);border-bottom:1px solid var(--line)}
+  .ex-media .pripill{
+    position:absolute;top:10px;right:10px;z-index:4;
+    background:var(--forge);color:#fff;
+    font-family:'Space Mono',monospace;font-weight:700;
+    font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;
+    padding:4px 8px;border-radius:6px;
+  }
+  .ex-body{padding:16px 18px 18px}
+  .ex-body h4{font-size:1.05rem;font-weight:800;letter-spacing:.005em;line-height:1.2}
+  .ex-stats{display:flex;gap:0;margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .ex-stats .s{flex:1;padding:9px 10px;border-right:1px solid var(--line);text-align:center}
+  .ex-stats .s:last-child{border-right:none}
+  .ex-stats .s .k{font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+  .ex-stats .s .v{font-family:'Space Mono',monospace;font-weight:700;font-size:1.02rem;color:var(--ink);margin-top:2px}
+  .ex-super{margin-top:10px;font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.05em;color:var(--forge-deep)}
+  .ex-tip{margin-top:10px;font-size:.85rem;color:var(--steel);line-height:1.4}
+  .ex-tip::before{content:"↳ ";color:var(--forge)}
+
+  /* ---------- FUEL ---------- */
+  .fuel{background:var(--concrete);border-top:1px solid var(--line)}
+  .fuel-grid{display:grid;grid-template-columns:1fr;gap:14px}
+  .fcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .fcard .ico{font-size:1.5rem;line-height:1}
+  .fcard h4{font-weight:800;font-size:1rem;margin:10px 0 6px}
+  .fcard p{color:var(--steel);font-size:.92rem}
+  .fcard p b{color:var(--ink)}
+
+  .caution{
+    grid-column:1/-1;
+    background:var(--ink);color:#E8E7E2;
+    border-radius:14px;padding:22px 24px;
+    display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;
+  }
+  .caution .ico{font-size:1.5rem}
+  .caution h4{color:#fff;font-weight:800;margin-bottom:6px}
+  .caution p{color:#C4BFB5;font-size:.92rem}
+
+  /* ---------- TRACK (dark bookend) ---------- */
+  .track{background:var(--ink);color:var(--concrete)}
+  .track .eyebrow{color:var(--forge)}
+  .track h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(1.9rem,6vw,3rem);margin:.24em 0 .5em;line-height:.98}
+  .track-grid{display:grid;grid-template-columns:1fr;gap:26px;align-items:start}
+  .track p.body{color:#C4BFB5;max-width:46ch;margin-bottom:14px}
+  .track p.body b{color:#fff}
+  .logbox{
+    background:#0e0c08;border:1px solid #302b1e;border-radius:12px;
+    padding:18px 20px;font-family:'Space Mono',monospace;font-size:.82rem;
+    color:#D8D3C8;line-height:1.7;
+  }
+  .logbox .lead-line{color:var(--forge)}
+  .logbox .nxt{color:#8a8474}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#0c0a06;color:#8a8474;padding:34px 0;font-size:.8rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+  footer a{color:#C4BFB5;text-decoration:underline;text-underline-offset:2px}
+  footer .mono{letter-spacing:.04em}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(16px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(min-width:680px){
+    .rule-grid{grid-template-columns:1fr 1fr}
+    .ex-grid{grid-template-columns:1fr 1fr}
+    .fuel-grid{grid-template-columns:1fr 1fr}
+    .caution{grid-template-columns:auto 1fr}
+  }
+  @media(min-width:900px){
+    .hero{padding:70px 0 78px}
+    .hero-grid{grid-template-columns:1.15fr .85fr;gap:48px}
+    .ex-grid{grid-template-columns:1fr 1fr 1fr}
+    .track-grid{grid-template-columns:1.1fr .9fr}
+    section{padding:82px 0}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .anim img.f1{animation:none;opacity:1}
+    .reveal{opacity:1;transform:none;transition:none}
+    .rule{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Personal Program · Built for Muscle</span>
+      <h1>Train for<br>arms &amp;<span class="hl">shoulders</span></h1>
+      <p class="lead">Your 5-day, machine-first hypertrophy protocol. Beginner build, delts and arms up front, everything else kept in balance.</p>
+      <div class="statstrip">
+        <div class="stat"><b>5</b> days / week</div>
+        <div class="stat"><b>45–60</b> min</div>
+        <div class="stat">machine-first</div>
+        <div class="stat">beginner</div>
+      </div>
+    </div>
+    <div class="hero-demo">
+      <div class="demo-card">
+        <span class="tag">Priority</span>
+        <div class="anim">
+          <img class="f0" src="https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Shoulder_Military_Press/0.jpg" alt="Shoulder press start position">
+          <img class="f1" src="https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Shoulder_Military_Press/1.jpg" alt="Shoulder press end position">
+        </div>
+        <div class="cap">Machine Shoulder Press</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ RULES ============ -->
+<section class="rules">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Read this first</span>
+      <h2>The five rules</h2>
+      <p>Get these right and the results follow. Everything after this is just execution.</p>
+    </div>
+    <div class="rule-grid" id="rules"></div>
+  </div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<div class="plan">
+  <div class="tabs-shell">
+    <div class="wrap">
+      <div class="tabs" id="tabs"></div>
+    </div>
+  </div>
+  <div class="wrap" id="days"></div>
+</div>
+
+<!-- ============ FUEL ============ -->
+<section class="fuel">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Outside the gym</span>
+      <h2>Fuel &amp; recover</h2>
+      <p>Muscle is built with food and sleep, not just training. Keep it simple.</p>
+    </div>
+    <div class="fuel-grid" id="fuel"></div>
+  </div>
+</section>
+
+<!-- ============ TRACK ============ -->
+<section class="track">
+  <div class="wrap">
+    <div class="track-grid">
+      <div class="reveal">
+        <span class="eyebrow">The one habit that matters</span>
+        <h2>Log it, beat it</h2>
+        <p class="body">Progressive overload is the whole game. Every session, pick a weight where the <b>last 1 to 2 reps are hard</b> but doable with clean form.</p>
+        <p class="body">When you hit the top of the rep range on every set, <b>add a little weight next time.</b> That slow climb is what builds the muscle. Write it down so you know what to beat.</p>
+        <p class="body">Run this for <b>8 to 12 weeks</b>, then reassess.</p>
+      </div>
+      <div class="logbox reveal">
+        <div class="lead-line">Day 1 — Shoulder Press Machine</div>
+        Set 1&nbsp;&nbsp;30kg × 12<br>
+        Set 2&nbsp;&nbsp;30kg × 11<br>
+        Set 3&nbsp;&nbsp;30kg × 9<br>
+        <span class="nxt">→ next: 12, 12, 12, then go up</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">ARMS &amp; SHOULDERS PROTOCOL · 5-DAY BUILD</span>
+    <span>Exercise animations from the open-source <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a></span>
+  </div>
+</footer>
+
+<script>
+const BASE = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises";
+const img = (id, f) => `${BASE}/${id}/${f}.jpg`;
+
+/* ---------- RULES DATA ---------- */
+const RULES = [
+  ["1","Progressive overload","Gradually do more over time. Add reps, then add weight. This is what actually grows muscle."],
+  ["2","Rep ranges","Most sets live in 8–15 reps. Heavy presses lower (8–12), isolation and pump work higher (12–20)."],
+  ["3","Rest smart","Big presses and leg press: 90s–2min. Everything else: 60–90s. Enough to recover, not to cool off."],
+  ["4","Form beats weight","Control the weight down, squeeze the target, no swinging. Machines make this easy, which is why they suit you now."],
+  ["5","Warm up first","5 min light cardio, then 1–2 light warm-up sets on the first exercise for each muscle group."],
+];
+
+/* ---------- PROGRAM DATA ---------- */
+const DAYS = [
+  { n:"01", title:"Shoulders &amp; Triceps", pri:true, cardio:"10 min incline walk",
+    note:"All three shoulder heads get work here: pressing for the front, lateral raises for the side (this builds width), reverse flyes for the rear.",
+    ex:[
+      {name:"Shoulder Press Machine", id:"Machine_Shoulder_Military_Press", sets:3, reps:"8–12", rest:"90s", pri:true},
+      {name:"Lateral Raise", id:"Side_Lateral_Raise", sets:3, reps:"12–15", rest:"60s", pri:true, tip:"Go lighter than your ego wants. Control every rep."},
+      {name:"Reverse Pec Deck", id:"Reverse_Machine_Flyes", sets:3, reps:"12–15", rest:"60s", pri:true},
+      {name:"Cable Tricep Pushdown", id:"Triceps_Pushdown", sets:3, reps:"10–12", rest:"60s", pri:true},
+      {name:"Overhead Tricep Extension", id:"Cable_Rope_Overhead_Triceps_Extension", sets:3, reps:"10–12", rest:"60s", pri:true},
+    ]},
+  { n:"02", title:"Back &amp; Biceps", pri:false, cardio:"Optional 10 min",
+    note:"The face pull adds rear-delt and shoulder-health work, backing up your priority and keeping your shoulders healthy for pressing.",
+    ex:[
+      {name:"Lat Pulldown", id:"Wide-Grip_Lat_Pulldown", sets:3, reps:"8–12", rest:"90s"},
+      {name:"Seated Cable Row", id:"Seated_Cable_Rows", sets:3, reps:"8–12", rest:"90s"},
+      {name:"Face Pull", id:"Face_Pull", sets:3, reps:"15", rest:"45s", pri:true},
+      {name:"Cable Bicep Curl", id:"Standing_Biceps_Cable_Curl", sets:3, reps:"10–12", rest:"60s", pri:true},
+      {name:"Preacher Curl Machine", id:"Machine_Preacher_Curls", sets:3, reps:"10–12", rest:"60s", pri:true},
+    ]},
+  { n:"03", title:"Legs &amp; Core", pri:false, cardio:"10 min bike",
+    note:"One solid leg session keeps you balanced and injury-resistant without stealing recovery from your priority muscles.",
+    ex:[
+      {name:"Leg Press Machine", id:"Leg_Press", sets:3, reps:"10–12", rest:"2 min"},
+      {name:"Leg Extension", id:"Leg_Extensions", sets:3, reps:"12–15", rest:"60s"},
+      {name:"Seated Leg Curl", id:"Seated_Leg_Curl", sets:3, reps:"12–15", rest:"60s"},
+      {name:"Calf Raise", id:"Standing_Calf_Raises", sets:3, reps:"15–20", rest:"45s"},
+      {name:"Cable Crunch", id:"Cable_Crunch", sets:3, reps:"12–15", rest:"45s"},
+    ]},
+  { n:"04", title:"Shoulders &amp; Arms", pri:true, cardio:"10 min incline walk",
+    note:"Your second shoulder session leads with lateral raises while you are freshest. That double dose of side-delt work is the main driver of shoulder width.",
+    ex:[
+      {name:"Lateral Raise", id:"Side_Lateral_Raise", sets:3, reps:"12–15", rest:"60s", pri:true, tip:"Freshest muscle first. Slow and controlled."},
+      {name:"Shoulder Press Machine", id:"Machine_Shoulder_Military_Press", sets:3, reps:"10–12", rest:"90s", pri:true},
+      {name:"Cable Bicep Curl", id:"Standing_Biceps_Cable_Curl", sets:3, reps:"10–12", rest:"60s", pri:true},
+      {name:"Cable Tricep Pushdown", id:"Triceps_Pushdown", sets:3, reps:"10–12", rest:"60s", pri:true},
+      {name:"Hammer Curl", id:"Hammer_Curls", sets:2, reps:"12", rest:"60s", pri:true, super:"Superset with overhead extension"},
+      {name:"Overhead Tricep Extension", id:"Cable_Rope_Overhead_Triceps_Extension", sets:2, reps:"12", rest:"60s", pri:true, super:"Superset with hammer curl"},
+    ]},
+  { n:"05", title:"Chest &amp; Back", pri:false, cardio:"10–15 min steady",
+    note:"Chest gets one focused day since it is no longer a priority, and back gets its second session of the week for balance.",
+    ex:[
+      {name:"Chest Press Machine", id:"Leverage_Chest_Press", sets:3, reps:"8–12", rest:"90s"},
+      {name:"Pec Deck (Machine Fly)", id:"Butterfly", sets:3, reps:"12–15", rest:"60s"},
+      {name:"Lat Pulldown", id:"Wide-Grip_Lat_Pulldown", sets:3, reps:"10–12", rest:"90s"},
+      {name:"Seated Cable Row", id:"Seated_Cable_Rows", sets:3, reps:"10–12", rest:"60s"},
+      {name:"Bicep Curl", id:"Standing_Biceps_Cable_Curl", sets:3, reps:"12–15", rest:"60s", pri:true, super:"Superset with pushdown"},
+      {name:"Tricep Pushdown", id:"Triceps_Pushdown", sets:3, reps:"12–15", rest:"60s", pri:true, super:"Superset with curl"},
+    ]},
+];
+
+/* ---------- FUEL DATA ---------- */
+const FUEL = [
+  ["🥩","Protein","<b>Aim high.</b> A solid protein source at every meal, roughly 1.6–2g per kg of bodyweight per day."],
+  ["🍚","Eat enough","<b>Maintenance or a slight surplus.</b> If the scale and your lifts are slowly climbing, you're on track."],
+  ["😴","Sleep","<b>7–9 hours.</b> This is where the growth actually happens. Non-negotiable."],
+  ["💧","Water","<b>Stay hydrated</b> across the whole day, not just around training."],
+];
+
+/* ---------- RENDER: RULES ---------- */
+document.getElementById("rules").innerHTML = RULES.map((r,i)=>`
+  <div class="rule reveal" style="transition-delay:${i*60}ms">
+    <div class="num">${r[0]}</div>
+    <div><h3>${r[1]}</h3><p>${r[2]}</p></div>
+  </div>`).join("");
+
+/* ---------- RENDER: FUEL ---------- */
+document.getElementById("fuel").innerHTML = FUEL.map(f=>`
+  <div class="fcard reveal">
+    <div class="ico">${f[0]}</div>
+    <h4>${f[1]}</h4>
+    <p>${f[2]}</p>
+  </div>`).join("") + `
+  <div class="caution reveal">
+    <div class="ico">⚖️</div>
+    <div>
+      <h4>Five days as a beginner</h4>
+      <p>That's plenty of frequency, so recovery matters. If you feel run down, your joints ache, or your lifts stall for a couple of weeks, it's completely fine to drop to 4 days. More is not better. Consistent and recovered is better.</p>
+    </div>
+  </div>`;
+
+/* ---------- RENDER: TABS + DAYS ---------- */
+const exCard = (e) => `
+  <article class="ex ${e.pri?'pri':''}">
+    <div class="ex-media">
+      ${e.pri?'<span class="pripill">Priority</span>':''}
+      <div class="anim">
+        <img class="f0" loading="lazy" src="${img(e.id,0)}" alt="${e.name} start position">
+        <img class="f1" loading="lazy" src="${img(e.id,1)}" alt="${e.name} end position">
+      </div>
+    </div>
+    <div class="ex-body">
+      <h4>${e.name}</h4>
+      <div class="ex-stats">
+        <div class="s"><div class="k">Sets</div><div class="v">${e.sets}</div></div>
+        <div class="s"><div class="k">Reps</div><div class="v">${e.reps}</div></div>
+        <div class="s"><div class="k">Rest</div><div class="v">${e.rest}</div></div>
+      </div>
+      ${e.super?`<div class="ex-super">◇ ${e.super}</div>`:''}
+      ${e.tip?`<div class="ex-tip">${e.tip}</div>`:''}
+    </div>
+  </article>`;
+
+document.getElementById("tabs").innerHTML = DAYS.map((d,i)=>`
+  <button class="tab ${i===0?'active':''} ${d.pri?'pri':''}" data-i="${i}">
+    <span class="d-lab">Day ${d.n}</span>
+    <span class="d-ttl">${d.title}</span>
+  </button>`).join("");
+
+document.getElementById("days").innerHTML = DAYS.map((d,i)=>`
+  <div class="day ${i===0?'active':''}" data-i="${i}">
+    <div class="day-hd">
+      <div class="bignum">${d.n}</div>
+      <div>
+        <h3>${d.title}</h3>
+        ${d.pri?'<span class="pri-pill">Priority Day</span>':''}
+      </div>
+    </div>
+    <div class="day-meta">
+      <span class="m"><b>${d.ex.length}</b> exercises</span>
+      <span class="m">Cardio finisher · <b>${d.cardio}</b></span>
+    </div>
+    <div class="day-note">${d.note}</div>
+    <div class="ex-grid">${d.ex.map(exCard).join("")}</div>
+  </div>`).join("");
+
+/* ---------- TAB SWITCHING ---------- */
+const tabs = [...document.querySelectorAll(".tab")];
+const days = [...document.querySelectorAll(".day")];
+tabs.forEach(t=>t.addEventListener("click",()=>{
+  const i = t.dataset.i;
+  tabs.forEach(x=>x.classList.toggle("active", x.dataset.i===i));
+  days.forEach(x=>x.classList.toggle("active", x.dataset.i===i));
+  // re-trigger reveals for newly shown cards
+  requestAnimationFrame(()=>observeAll());
+  const shell = document.querySelector(".tabs-shell");
+  if(window.scrollY > shell.offsetTop) shell.scrollIntoView({block:"start"});
+}));
+
+/* ---------- SCROLL REVEAL ---------- */
+let io;
+function observeAll(){
+  const els = document.querySelectorAll(".reveal:not(.in)");
+  els.forEach(el=>io.observe(el));
+}
+if("IntersectionObserver" in window){
+  io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  },{threshold:.12, rootMargin:"0px 0px -40px 0px"});
+  observeAll();
+}else{
+  document.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));
+}
+</script>
+</body>
+</html>
